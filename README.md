@@ -60,6 +60,16 @@ flowchart TD
 | GitHub Pages | Verkkosivun julkaiseminen |
 | Visual Studio Code | Kehitysympäristö |
 
+## Kuvakaappaukset
+
+### Wokwi-simulaatio
+
+![Wokwi-simulaatio](images/wokwi.png)
+
+### Mittausnäkymä
+
+![Mittausnäkymä](images/dashboard.png)
+
 ## Käyttöohjeet
 
 1. Avaa Wokwi-simulaatio.

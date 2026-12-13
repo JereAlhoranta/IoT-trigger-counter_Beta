@@ -1,5 +1,4 @@
 IoT Trigger Counter
-IoT-laukaisumittari
 
 Projektin kuvaus
 

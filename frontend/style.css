@@ -1,0 +1,222 @@
+/*---------------------------*/
+/*YLEISET ASETUKSET*/
+/*---------------------------*/
+
+/*Elementtien koon laskentatapa*/
+* {
+    box-sizing: border-box;
+}
+
+/*Verkkosivun yleinen ulkoasu*/
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+
+
+/*---------------------------*/
+/*OTSIKKOALUE*/
+/*---------------------------*/
+
+/*Muotoillaan verkkosivun yläosa*/
+header {
+    background-color: #1e293b;
+    text-align: center;
+    padding: 30px;
+    border-bottom: 3px solid #38bdf8;
+}
+
+/*Muotoillaan pääotsikko*/
+h1 {
+    color: #38bdf8;
+    margin: 0;
+}
+
+/*Muotoillaan otsikon alapuolinen teksti*/
+header p {
+    color: #94a3b8;
+}
+
+
+/*---------------------------*/
+/*PÄÄSISÄLTÖ*/
+/*---------------------------*/
+
+/*Rajoitetaan pääsisällön leveys ja keskitetään se*/
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/*Muotoillaan jokainen sisältöosio omaksi kortikseen*/
+section {
+    background-color: #1e293b;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    overflow-x: auto;
+}
+
+/*Muotoillaan väliotsikot*/
+h2 {
+    color: #38bdf8;
+    margin-top: 0;
+}
+
+/*Korostetaan päivitettäviä mittausarvoja*/
+section span {
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+
+/*---------------------------*/
+/*GOOGLE CHARTS -KUVAAJAT*/
+/*---------------------------*/
+
+/*Määritetään mittarin koko*/
+#gauge-chart {
+    width: 100%;
+    min-height: 250px;
+}
+
+/*Määritetään historiakuvaajien koko*/
+#history-chart,
+#trigger-chart {
+    width: 100%;
+    min-height: 350px;
+}
+
+
+/*---------------------------*/
+/*MITTAUSTULOSTEN TAULUKKO*/
+/*---------------------------*/
+
+/*Muotoillaan taulukon rakenne*/
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/*Muotoillaan taulukon otsikkosolut*/
+th {
+    background-color: #334155;
+    color: #38bdf8;
+    padding: 12px;
+    text-align: left;
+}
+
+/*Muotoillaan taulukon mittaustietosolut*/
+td {
+    padding: 12px;
+    border-bottom: 1px solid #334155;
+}
+
+/*Vaihdetaan joka toisen rivin taustaväriä*/
+tbody tr:nth-child(even) {
+    background-color: #263449;
+}
+
+/*Korostetaan riviä hiiren ollessa sen päällä*/
+tbody tr:hover {
+    background-color: #334155;
+}
+
+
+/*---------------------------*/
+/*MOBIILILAITTEIDEN ULKOASU*/
+/*---------------------------*/
+
+/*Muutetaan ulkoasua pienillä näytöillä*/
+@media (max-width: 600px) {
+
+    header {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    main {
+        padding: 0 10px;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+
+/*---------------------------*/
+/*MITTAUSHISTORIAN SUODATUS*/
+/*---------------------------*/
+
+/*Suodatusalueen asettelu*/
+.filter-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+/*Syöttökenttien asettelu*/
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/*Syöttökenttien otsikot*/
+.filter-field label {
+    color: #f1f5f9;
+    font-weight: bold;
+}
+
+/*Päivämäärän ja kellonajan syöttökentät*/
+.filter-field input {
+    background-color: #0f172a;
+    color: #f1f5f9;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 15px;
+    color-scheme: dark;
+}
+
+/*Suodatuspainikkeiden asettelu*/
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/*Suodatuspainikkeiden ulkoasu*/
+.filter-buttons button {
+    background-color: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/*Painikkeen väri hiiren ollessa sen päällä*/
+.filter-buttons button:hover {
+    background-color: #0ea5e9;
+}
+
+/*Suodatuksen tilateksti*/
+#filter-status {
+    color: #94a3b8;
+    margin-top: 15px;
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<!--Määritetään verkkosivun kieleksi suomi-->
+<html lang="fi">
+
+<head>
+
+    <!--Määritetään merkistö, jotta ääkköset näkyvät -->
+    <meta charset="UTF-8">
+
+    <!--Mahdollistetaan sivun skaalautuminen eri näytöille-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--Selaimen välilehdellä näkyvä otsikko-->
+    <title>IoT-laukaisumittari</title>
+
+    <!--Yhdistetään CSS-tyylitiedosto HTML-tiedostoon-->
+    <link rel="stylesheet" href="style.css">
+
+    <!--Ladataan Google Charts -kirjasto-->
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+
+</head>
+
+<body>
+
+    <!--Verkkosivun otsikkoalue-->
+    <header>
+        <h1>IoT-laukaisumittari</h1>
+        <p>Mittausjärjestelmän reaaliaikainen seuranta</p>
+    </header>
+
+    <!--Verkkosivun pääsisältö-->
+    <main>
+
+        <!--Viimeisimmät mittaustiedot-->
+        <section>
+            <h2>Nykyiset mittaustiedot</h2>
+
+            <p>Laukaisujen määrä:
+                <span id="measurement-count">-</span>
+            </p>
+
+            <p>Anturin taso:
+                <span id="percentage">-</span> %
+            </p>
+
+            <p>Päivämäärä:
+                <span id="date">-</span>
+            </p>
+
+            <p>Kellonaika:
+                <span id="time">-</span>
+            </p>
+
+            <p>Yhteyden tila:
+                <span id="connection-status">-</span>
+            </p>
+
+        </section>
+
+        <!--Google Charts -mittari-->
+        <section>
+            <h2>Anturin mittaustaso</h2>
+            <div id="gauge-chart"></div>
+        </section>
+
+        <!--Mittaushistorian suodatus-->
+<section>
+
+    <h2>Mittaushistorian suodatus</h2>
+
+    <!--Suodatuksen syöttökentät-->
+    <div class="filter-container">
+
+        <!--Suodatuksen alkamisajankohta-->
+        <div class="filter-field">
+
+            <label for="start-time">Alkamisaika</label>
+
+            <input type="datetime-local" id="start-time">
+
+        </div>
+
+        <!--Suodatuksen päättymisajankohta-->
+        <div class="filter-field">
+
+            <label for="end-time">Päättymisaika</label>
+
+            <input type="datetime-local" id="end-time">
+
+        </div>
+
+        <!--Suodatuksen painikkeet-->
+        <div class="filter-buttons">
+
+            <button type="button" id="filter-button">
+                Suodata
+            </button>
+
+            <button type="button" id="reset-filter-button">
+                Näytä kaikki
+            </button>
+
+        </div>
+
+    </div>
+
+    <!--Suodatuksen tilan näyttäminen-->
+    <p id="filter-status">Näytetään kaikki mittaukset</p>
+
+</section>
+
+        <!--Google Charts -mittaushistoria-->
+        <section>
+            <h2>Mittaushistoria</h2>
+            <div id="history-chart"></div>
+        </section>
+
+        <!--Google Charts -laukaisuhistoria-->
+        <section>
+            <h2>Laukaisuhistoria</h2>
+            <div id="trigger-chart"></div>
+        </section>
+
+        <!--Mittaustulosten taulukko-->
+        <section>
+            <h2>Mittaustulokset</h2>
+
+            <table>
+
+                <!--Taulukon sarakkeiden otsikot-->
+                <thead>
+                    <tr>
+                        <th>Päivämäärä</th>
+                        <th>Kellonaika</th>
+                        <th>Anturin arvo</th>
+                        <th>Taso (%)</th>
+                        <th>Laukaisujen määrä</th>
+                    </tr>
+                </thead>
+
+                <!--JavaScript lisää mittaustulokset tänne-->
+                <tbody id="measurement-table">
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <!--Yhdistetään JavaScript-tiedosto HTML-tiedostoon-->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+#Salaiset kirjautumistiedot
+secrets.py
+
+#Node.js-kirjastot
+node_modules/
+
+#Pythonin väliaikaistiedostot
+__pycache__/
+*.pyc

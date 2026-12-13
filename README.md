@@ -1,77 +1,82 @@
-IoT Trigger Counter
+# IoT Trigger Counter
 
-Projektin kuvaus
 
-Projektin tavoitteena on toteuttaa IoT-pohjainen laukaisumittari, joka tunnistaa anturin signaalin perusteella laukaisutapahtumia, tallentaa mittaustiedot pilvipalveluun ja esittää ne verkkosivulla simulaatio ympäristössä.
+---
+
+## Projektin kuvaus
+
+IoT-pohjainen laukaisumittari, joka tunnistaa
+laukaisutapahtumia, tallentaa mittaustiedot pilvipalveluun
+ja esittää ne verkkosivulla.
 
 Äänianturia simuloidaan potentiometrillä Wokwi-ympäristössä.
-Demo
 
-    Wokwi-simulaatio
+## Demo
 
-    Reaaliaikainen mittausnäkymä
+- [Wokwi-simulaatio](https://wokwi.com/projects/483313716093268993)
+- [Reaaliaikainen mittausnäkymä](https://jerealhoranta.github.io/IoT-trigger-counter_Beta/frontend/)
 
-Järjestelmän ominaisuudet
+## Järjestelmän ominaisuudet
 
-    Analogisen anturisignaalin mittaaminen
+- Analogisen anturisignaalin mittaaminen
+- Laukaisutapahtumien tunnistaminen ja laskeminen
+- Laukaisuraja 80 %
+- Palautumisraja 40 %
+- LCD-näyttö ja LED-merkkivalot
+- Mittaustietojen lähettäminen 5 sekunnin välein
+- Pilvipohjainen tietokanta
+- Reaaliaikainen mittausnäkymä
+- Mittaushistoria ja aikavälisuodatus
 
-    Laukaisutapahtumien tunnistaminen ja laskeminen
+## Järjestelmäarkkitehtuuri
 
-    Laukaisuraja 80 %
+```mermaid
+flowchart TD
+    A[Anturi / Potentiometri] --> B[ESP32 / MicroPython]
+    B --> C[LCD ja LEDit]
+    B -->|HTTPS POST| D[Supabase REST API]
+    D <--> E[(PostgreSQL)]
+    F[Frontend / GitHub Pages] -->|HTTPS GET| D
+    F --> G[Google Charts]
+    G --> H[Käyttäjä]
+```
 
-    Palautumisraja 40 %
+## Käytetyt teknologiat
 
-    Mittaustietojen näyttäminen LCD-näytöllä
+| Teknologia | Käyttötarkoitus |
+|---|---|
+| ESP32 | Mikrokontrolleri |
+| MicroPython | Ohjelmointi |
+| Wokwi | Laitteiston simulointi |
+| Supabase | Backend-pilvipalvelu |
+| PostgreSQL | Tietokanta |
+| REST API | Tiedonsiirto |
+| HTML | Verkkosivun rakenne |
+| CSS | Verkkosivun ulkoasu |
+| JavaScript | Verkkosivun toiminnallisuus |
+| Google Charts | Visualisointi |
+| Postman | REST API:n testaaminen |
+| Git ja GitHub | Versionhallinta |
+| GitHub Pages | Verkkosivun julkaiseminen |
+| Visual Studio Code | Kehitysympäristö |
 
-    LED-merkkivalot
+## Käyttöohjeet
 
-    Mittaustietojen lähettäminen viiden sekunnin välein
+1. Avaa Wokwi-simulaatio.
+2. Käynnistä simulaatio.
+3. Syötä erikseen toimitetut testitunnukset.
+4. Avaa mittausnäkymä selaimessa.
+5. Säädä potentiometri vähintään 80 prosenttiin.
+6. Laske potentiometri enintään 40 prosenttiin.
+7. Tarkastele mittaustuloksia verkkosivulla.
 
-    Mittaustietojen tallentaminen pilvipalveluun
+## Tietoturva
 
-    Reaaliaikainen mittausnäkymä
+- Salattu HTTPS-tiedonsiirto
+- Supabase-tunnistautuminen
+- Row Level Security (RLS)
+- Tallennusoikeus vain hyväksytyillä käyttäjillä
+- Julkinen mittaustietojen lukeminen
+- Salasanoja ei tallenneta julkiseen lähdekoodiin
 
-    Mittaushistorian kuvaajat ja aikavälisuodatus
-
-Järjestelmäarkkitehtuuri
-
-ESP32 / Wokwi → HTTPS REST API → Supabase → GitHub Pages → Käyttäjä
-
-ESP32 lukee anturin arvon ja lähettää mittaustiedot Supabasen PostgreSQL-tietokantaan. Verkkosivu hakee mittaustiedot REST API:n kautta ja visualisoi ne Google Charts -kirjastolla.
-Käytetyt teknologiat
-Teknologia	Käyttötarkoitus
-ESP32	Mikrokontrolleri
-MicroPython	Mikrokontrollerin ohjelmointi
-Wokwi	Laitteiston simulointi
-Supabase	Backend-pilvipalvelu
-PostgreSQL	Tietokanta
-REST API	Tiedonsiirto
-HTML	Verkkosivun rakenne
-CSS	Verkkosivun ulkoasu
-JavaScript	Verkkosivun toiminnallisuus
-Google Charts	Mittaustietojen visualisointi
-Postman	REST API:n testaaminen
-Git ja GitHub	Versionhallinta
-GitHub Pages	Verkkosivun julkaiseminen
-Visual Studio Code	Kehitysympäristö
-Käyttöohjeet
-
-    Avaa Wokwi-simulaatio.
-
-    Käynnistä simulaatio.
-
-    Syötä erikseen toimitetut testikäyttäjän kirjautumistiedot.
-
-    Avaa mittausnäkymä selaimessa.
-
-    Säädä potentiometriä yli 80 prosentin laukaisurajan.
-
-    Laske potentiometri alle 40 prosentin palautumisrajan ennen seuraavaa laukaisua.
-
-    Tarkastele mittaustuloksia verkkosivulla.
-
-Tietoturva
-
-Tiedonsiirrossa käytetään HTTPS-protokollaa. Supabasen tunnistautuminen ja Row Level Security (RLS) rajoittavat mittaustietojen tallentamisen hyväksytyille käyttäjille.
-
-Mittaustietojen lukeminen on julkista. Salasanoja ei tallenneta julkiseen lähdekoodiin.
+---
